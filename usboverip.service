@@ -1,0 +1,14 @@
+[Unit]
+Description=USB over IP Share Service
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/path/to/usb_share.sh
+Restart=always
+RestartSec=5
+User=root
+Group=root
+
+[Install]
+WantedBy=multi-user.target

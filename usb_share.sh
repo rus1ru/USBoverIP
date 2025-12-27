@@ -1,9 +1,4 @@
 #!/bin/bash
-
-# USB over IP Share Script
-# This script loads necessary modules, starts usbipd, and binds available USB devices.
-# It also includes a heartbeat loop to ensure the service is alive.
-
 LOG_TAG="usb_share"
 
 log_message() {
@@ -32,12 +27,6 @@ fi
 sleep 2
 
 # 3. Bind USB Devices
-# List local devices and extract Bus IDs
-# Output format of 'usbip list -l':
-#  - busid 1-1.1 (046d:c52b)
-#    Logitech, Inc. : Unifying Receiver (046d:c52b)
-#
-# We parse lines starting with " -" to get the busid.
 
 log_message "Scanning and binding USB devices..."
 
@@ -68,9 +57,6 @@ while true; do
         exit 1
     fi
 
-    # Log heartbeat
     log_message "Heartbeat: USB Share Service is running."
-    
-    # Wait for 60 seconds before next check
     sleep 60
 done

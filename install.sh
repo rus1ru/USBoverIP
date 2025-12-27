@@ -22,7 +22,6 @@ echo "Making shared script executable..."
 chmod +x "$SHARED_SCRIPT_PATH"
 
 # Configure systemd service
-# We create a temporary service file with the correct path to avoid modifying the source file
 TEMP_SERVICE_FILE="/tmp/$SERVICE_FILE"
 cp "$SERVICE_FILE" "$TEMP_SERVICE_FILE"
 
